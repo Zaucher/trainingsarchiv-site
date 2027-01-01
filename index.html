@@ -2,8 +2,9 @@
 <!-- STORE-SCHALTER: ios/android jeweils "bald" (Hinweis) oder "da" (Link aktiv). Vor dem Umschalten Links unten prüfen (Suche: STORE-LINK).
      PREIS-SCHALTER: data-preis="vor" (vor dem Start), "start" (Einführungspreis läuft, Enddatum sichtbar) oder "voll" (regulärer Preis).
      Beträge und Enddatum stehen an den Stellen mit dem Kommentar PREIS. Der voraussichtliche Starttermin steht bei STARTTERMIN.
+     ANDROID-1.7-SCHALTER: data-an17="bald" (Android 1.7 noch in Prüfung) oder "da" (erschienen: 14-Tage-Test auch für Android, Hinweise weg).
      Dieselben Schalter gibt es in en/index.html. -->
-<html lang="de" data-ios="da" data-android="da" data-preis="vor">
+<html lang="de" data-ios="da" data-android="da" data-preis="vor" data-an17="bald">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -376,6 +377,11 @@ html[data-android="bald"] .an-da,html[data-android="da"] .an-bald{display:none!i
    läuft (Enddatum sichtbar), voll = regulärer Preis. Beträge und Datum: Suche PREIS. */
 .p-vor,.p-start,.p-voll{display:none}
 html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis="voll"] .p-voll{display:inline}
+/* Android-1.7-Schalter: data-an17="bald|da" im <html>-Tag. bald = Android 1.7 ist noch nicht bei Google Play
+   (Hinweise .an17-bald sichtbar), da = Android 1.7 ist erschienen (Texte .an17-da sichtbar, z. B. 14-Tage-Test auf Android). */
+html[data-an17="bald"] .an17-da,html[data-an17="da"] .an17-bald{display:none!important}
+.trial-note{margin-top:.9rem;font-size:.9375rem;color:var(--ink-2)}
+.an17-note{display:block;margin-top:.6rem;font-size:.9375rem;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -440,6 +446,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
         <a class="store alt an-da" href="https://play.google.com/store/apps/details?id=com.dominikallgeier.spurlog&amp;hl=de">Bei Google Play laden</a>
         <a class="more ios-da" href="#funktionen">Was Spurlog kann</a>
       </div>
+      <p class="trial-note ios-da"><span class="an17-bald">Kostenlos laden. Auf dem iPhone kannst du die Vollversion 14 Tage gratis testen, der Test endet von selbst.</span><span class="an17-da">Kostenlos laden. Die Vollversion kannst du 14 Tage gratis testen, der Test endet von selbst.</span></p>
       <p class="an-note ios-da an-bald"><b>Android-Tester gesucht</b>Android folgt nach dem zweiwöchigen Pflicht-Test von Google. Wer jetzt mittestet, behält die Vollversion gratis. <a href="#android-test">So machst du mit</a></p>
     </div>
   </div>
@@ -492,7 +499,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
           <q>Schon wieder ein Abo.</q>
           <h3>Einmal kaufen, fertig.</h3>
           <!-- PREIS -->
-          <p>Die Vollversion ist ein einmaliger Kauf<span class="p-vor p-start">: zum Start 9,99 €, danach 14,99 €</span><span class="p-voll"> für 14,99 €</span>. Es gibt kein Abo und keine automatische Verlängerung.<span class="ios-da"> Auf dem iPhone kannst du die Vollversion vorher 14 Tage kostenlos testen; der Test endet von selbst.</span> Der Kauf gilt über die Familienfreigabe auch für deine Familie.</p>
+          <p>Die Vollversion ist ein einmaliger Kauf<span class="p-vor p-start">: zum Start 9,99 €, danach 14,99 €</span><span class="p-voll"> für 14,99 €</span>. Es gibt kein Abo und keine automatische Verlängerung.<span class="ios-da an17-bald"> Auf dem iPhone kannst du die Vollversion vorher 14 Tage kostenlos testen; der Test endet von selbst.</span><span class="an17-da"> Du kannst die Vollversion vorher 14 Tage kostenlos testen, auf dem iPhone und auf Android; der Test endet von selbst.</span> Über die Familienfreigabe (iPhone) gilt der Kauf auch für deine Familie.</p>
         </li>
       </ol>
     </div>
@@ -534,21 +541,41 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
   <div class="wrap">
     <p class="way">Funktionen</p>
     <h2 id="h-funktionen">Ein Archiv, das mit deinen Daten etwas anfangen kann.</h2>
-    <p class="sec-lede">Die Bildschirmfotos zeigen die App mit Beispieldaten. Antippen öffnet sie in voller Größe.</p>
+    <p class="sec-lede">Die Bildschirmfotos zeigen die iPhone-App in Version 1.7 mit Beispieldaten. Antippen öffnet sie in voller Größe.<span class="an17-note an17-bald">Auf Android kommen das neue Aussehen mit Dunkelmodus, Kalender, Pausen, Wettkämpfe und Bedingungen mit Version 1.7, die Google gerade prüft.</span></p>
 
     <article class="feat" id="f1">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="bild-aktivitaeten"><img src="img/aktivitaeten.webp" alt="Aktivitätenliste mit Übersicht für Woche, Monat und Jahr" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="bild-detail"><img src="img/detail.webp" alt="Detail eines Trailruns mit Karte, Kennzahlen und Höhenprofil" width="600" height="1304" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-uebersicht"><img src="img/uebersicht.webp" alt="Aktivitätenliste mit Übersicht der Woche und Vergleich zur Vorwoche" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-kalender"><img src="img/kalender.webp" alt="Kalender im Dezember mit einer eingetragenen Pause" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag">Kostenlos</span>
-        <h3>Alle Aktivitäten, bis zum einzelnen Kilometer.</h3>
-        <p>Die Liste ist nach Monaten geordnet, mit Suche, Filter und einer Übersicht für Woche, Monat und Jahr. Im Detail siehst du, was die Aufzeichnung hergibt.</p>
+        <h3>Alle Aktivitäten, als Liste oder Kalender.</h3>
+        <p>Die Liste ist nach Monaten geordnet, mit Suche, Filter und einer Übersicht für Woche, Monat und Jahr. Ein Tipp, und du siehst denselben Zeitraum als Kalender.</p>
+        <ul class="ticks">
+          <li>Übersicht antippen: Distanz, Zeit oder Anstieg im Vergleich zum Vorjahr, auch für eine einzelne Sportart</li>
+          <li>Kalender mit Monat und Jahr auf einen Tipp, „Heute“ bringt dich zurück</li>
+          <li>Pausen eintragen, wenn du krank oder verletzt warst. So erklärt sich später ein Knick in der Kurve</li>
+          <li>Wettkämpfe markieren: Sie bekommen ein Symbol in der Liste und die Gesamtzeit steht ganz oben</li>
+          <li>Alles landet in Backup und CSV, auch Pausen und Wettkämpfe</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat" id="f-detail">
+      <div class="shots">
+        <button type="button" class="phone" popovertarget="bild-skitour-detail"><img src="img/skitour-detail.webp" alt="Detail einer Skitour im Tourenbuch-Stil mit Karte und Kennzahlen" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-dunkelmodus"><img src="img/dunkelmodus.webp" alt="Dieselbe Skitour im Dunkelmodus" width="660" height="1434" loading="lazy"></button>
+      </div>
+      <div>
+        <span class="tag">Kostenlos</span>
+        <h3>Jede Tour wie ein Eintrag im Tourenbuch.</h3>
+        <p>Im Detail siehst du, was die Aufzeichnung hergibt. Die Kennzahlen einer Tour stehen gesammelt unter der Karte, hell oder im warmen Dunkelmodus.</p>
         <ul class="ticks">
           <li>Karte, Höhen-, Pace- und Pulsprofil, Runden und Kilometer-Splits</li>
           <li>Finger aufs Diagramm legen: Der Punkt auf der Karte wandert mit</li>
           <li>Abschnitt markieren und nur diesen Teil auswerten</li>
+          <li>Bedingungen festhalten, ein Tipp je Angabe: Schnee, Spur, Wetter, Temperatur und Sicht</li>
           <li>Notizen schreiben, umbenennen, Sportart korrigieren</li>
           <li>Als Bild teilen, Start und Ziel bleiben dabei verborgen</li>
         </ul>
@@ -557,36 +584,39 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
 
     <article class="feat" id="f2">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="bild-trainingslast"><img src="img/trainingslast.webp" alt="Trainingslast mit Fitness, Ermüdung und Form" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="bild-zonen"><img src="img/zonen.webp" alt="Wochenvolumen nach Pulszonen" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-trainingslast"><img src="img/trainingslast-17.webp" alt="Trainingslast mit Fitness, Ermüdung und Form, Pausen sind markiert" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-jahr"><img src="img/jahr-pausen.webp" alt="Jahresrückblick mit Pausen und Trainingszeit je Monat" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag full">Vollversion</span>
         <h3>Trainingslast, die man ohne Lexikon versteht.</h3>
         <p>Spurlog rechnet aus deiner Historie drei Werte: Fitness, Ermüdung und Form. Die Form steht in Worten da, zum Beispiel „Ausgeglichen“.</p>
         <ul class="ticks">
-          <li>Verlauf von sechs Wochen bis zur ganzen Historie</li>
+          <li>Verlauf von sechs Wochen bis zur ganzen Historie, Pausen sind im Diagramm markiert</li>
           <li>Wochenblatt mit Vergleich zur Vorwoche und zum Schnitt der letzten vier Wochen</li>
           <li>Volumen je Woche oder Monat, auch als Höhenmeter oder Zeit in Pulszonen</li>
           <li>Zonen aus Maximal- und Ruhepuls oder mit den Grenzen aus deiner Leistungsdiagnostik, fürs Rad Leistungszonen aus deiner FTP</li>
-          <li>Jahresvergleich: Wo stehst du gegenüber dem Vorjahr am selben Tag?</li>
+          <li>Jahresvergleich bis heute oder über die ganze Saison</li>
+          <li>Widgets „Form“ und „Wochenvolumen“ für den Homebildschirm, auf dem iPhone auch für den Sperrbildschirm</li>
         </ul>
       </div>
     </article>
 
     <article class="feat" id="f3">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="bild-aufstieg"><img src="img/aufstieg.webp" alt="Aufstieg, Abfahrt und Pausen einer Skitour" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="bild-saison"><img src="img/saison.webp" alt="Saisonbilanz mit Saisonziel" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-aufstieg"><img src="img/aufstieg-17.webp" alt="Aufstieg und Abfahrt einer Skitour mit Aufstiegsrate" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-saison"><img src="img/saison-17.webp" alt="Saisonbilanz mit übertroffenem Saisonziel" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag full">Vollversion</span>
         <h3>Für Leute, die in Höhenmetern denken.</h3>
         <p>Spurlog kommt aus dem Allgäu. Skitouren, Bergläufe und Wanderungen werden nicht wie flache Läufe behandelt.</p>
         <ul class="ticks">
-          <li>Saisonbilanz über den Jahreswechsel: Touren, Höhenmeter, Tage am Berg, höchster Punkt</li>
+          <li>Saisonbilanz über den Jahreswechsel: Touren, Höhenmeter im Auf- und Abstieg, Tage am Berg, höchster Punkt</li>
           <li>Aufstiegsrate in Höhenmetern pro Stunde und Zeit bis zum Gipfel</li>
-          <li>Aufstiege, Abfahrten und Pausen je Tour einzeln aufgeschlüsselt</li>
+          <li>Aufstiege, Abfahrten, Pausen und Übergänge wie das Umfellen je Tour. Zeichnet deine Uhr die Abschnitte selbst auf, übernimmt Spurlog sie</li>
+          <li>Steigrate je Tour über den Winter, mit dem Puls im Aufstieg, und deine Steigrate nach Schneeart</li>
+          <li>Gipfel-Statistik: wie oft du wo oben warst, zuerst, zuletzt und am schnellsten</li>
           <li>Dieselbe Tour über die Jahre vergleichen und zwei Begehungen übereinanderlegen</li>
           <li>Saisonziel setzen und den Stand verfolgen</li>
         </ul>
@@ -596,20 +626,21 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
 
     <article class="feat" id="f4">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="bild-bestzeiten"><img src="img/bestzeiten.webp" alt="Bestzeiten mit Leistungskurve und schnellsten 500 Höhenmetern" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="bild-skitour"><img src="img/skitour.webp" alt="Detail einer Skitour, die Route ist nach Höhe eingefärbt" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-bestzeiten"><img src="img/bestzeiten-17.webp" alt="Bestzeiten mit Leistungskurve und den schnellsten 500 Höhenmetern" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="bild-deine-wege"><img src="img/deine-wege.webp" alt="Deine Wege: alle Strecken auf einer Karte, nach Sportart eingefärbt" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag full">Vollversion</span>
-        <h3>Bestzeiten, Prognose und dein Jahr in Zahlen.</h3>
+        <h3>Bestzeiten, deine Wege und dein Jahr in Zahlen.</h3>
         <p>Spurlog sucht in jeder Aktivität nach deinen schnellsten Abschnitten, auch mitten in einem langen Lauf.</p>
         <ul class="ticks">
-          <li>Bestzeiten von 1 km bis Marathon, auf dem Rad und über 500 und 1.000 Höhenmeter</li>
-          <li>Leistungskurve über alle Dauern</li>
-          <li>Wettkampfprognose von 5 km bis Marathon, die Formel steht dabei</li>
-          <li>Route eingefärbt nach Tempo, Puls, Steigung oder Höhe</li>
-          <li>Intervalle und Anstiege werden erkannt, dazu die steigungsbereinigte Pace</li>
-          <li>Jahresrückblick nach Kalenderjahr oder Wintersaison</li>
+          <li>Bestzeiten je Strecke zum Aufklappen, von 1 km bis Marathon, auf dem Rad und über 500 und 1.000 Höhenmeter</li>
+          <li>Zeiten, die bergab entstanden sind, zählen nur, wenn du es willst</li>
+          <li>Leistungskurve und Wettkampfprognose von 5 km bis Marathon, die Formel steht dabei</li>
+          <li>Deine Wege: alle Strecken auf einer Karte, nach Sportart und Jahr gefiltert</li>
+          <li>Route eingefärbt nach Tempo, Puls, Steigung oder Höhe, Intervalle und Anstiege werden erkannt</li>
+          <li>Alle Wettkämpfe gesammelt an einem Ort</li>
+          <li>Jahresrückblick nach Kalenderjahr oder Wintersaison, zum Teilen als Bild</li>
         </ul>
       </div>
     </article>
@@ -635,6 +666,9 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
           <li>Export als FIT, GPX, CSV und ganzes Archiv</li>
           <li>Automatisches Backup in einen Ordner deiner Wahl</li>
           <li>Teilen als Bild</li>
+          <li>Kalender, Pausen und Wettkämpfe</li>
+          <li>Bedingungen zu jeder Tour</li>
+          <li>Hell, dunkel oder wie das System</li>
         </ul>
       </div>
       <div class="plan full">
@@ -651,6 +685,9 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
           <li>Aufstiegsrate, Aufstiege, Abfahrten und Pausen je Tour</li>
           <li>Tourenvergleich und zwei Begehungen übereinander</li>
           <li>Eingefärbte Route, Intervalle, Anstiege, bereinigte Pace</li>
+          <li>Deine Wege: alle Strecken auf einer Karte</li>
+          <li>Übergänge, Gipfel-Statistik, Steigrate nach Schnee</li>
+          <li>Widgets für Form und Wochenvolumen</li>
         </ul>
       </div>
     </div>
@@ -677,10 +714,8 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
   <div class="wrap">
     <p class="way">Ausblick</p>
     <h2 id="h-ausblick">Was als Nächstes <em>kommt.</em></h2>
-    <p class="sec-lede">Daran arbeite ich als Nächstes, in dieser Reihenfolge. Termine nenne ich bewusst keine, damit nichts versprochen ist, was noch nicht fertig ist.</p>
+    <p class="sec-lede">Daran arbeite ich als Nächstes, in dieser Reihenfolge. Termine nenne ich bewusst keine, damit nichts versprochen ist, was noch nicht fertig ist. Skitouren im Winter und eigene Angaben, die hier zuletzt standen, sind inzwischen in der App.</p>
     <ol class="next">
-      <li><h3>Skitouren im Winter</h3><p class="intro">Die Karte „Aufstieg und Abfahrt“ wird genauer.</p><ul><li>Übergänge wie das Umfellen werden erkannt: wie oft, wie lange im Schnitt, der längste und ihr Anteil an der Tour.</li><li>Zeichnet deine Uhr Aufstieg und Abfahrt selbst auf, etwa Garmin im Profil „Backcountry Ski“, übernimmt Spurlog diese Abschnitte.</li><li>Saisontrend: deine Steigrate je Tour über den Winter, mit dem Puls im Aufstieg daneben, dazu die Abfahrtshöhenmeter der Saison.</li><li>Gipfel-Statistik: wie oft du auf welchem Gipfel warst, wann zuerst und zuletzt, und dein schnellster Aufstieg.</li></ul></li>
-      <li><h3>Eigene Angaben</h3><p class="intro">Für alles, was keine Uhr misst.</p><ul><li>Bedingungen zur Tour antippen: Schnee von Pulver bis Firn, Spur, Wetter, Temperaturgefühl und Sicht.</li><li>Daraus in der Saisonbilanz: deine Steigrate je Schneeart, sobald genug Touren zusammenkommen.</li><li>Aktivitäten als Wettkampf markieren. Spurlog zeigt dann die Gesamtzeit mit allen Stopps und sammelt deine Rennen in einer Liste mit Distanz, Höhenmetern und Zeit.</li><li>Deine Angaben wandern mit in Backup und Export.</li></ul></li>
       <li><h3>Berglauf</h3><p class="intro">Auswertungen, die Steigung und Höhenmeter mitdenken.</p><ul><li>Anstiege als Tabelle: Höhenmeter pro Stunde, Schwierigkeit nach der FIETS-Formel, Gehanteil (wenn die Schrittfrequenz aufgezeichnet ist) und Puls in der ersten und zweiten Hälfte.</li><li>Vertikal-Bestwerte: die meisten Höhenmeter in 5, 10, 20, 30 und 60 Minuten, als Kurve neben deinen Tempo-Bestwerten.</li><li>Tempo nach Steigung: wie schnell du bei welcher Steigung bist, auch im Vergleich zum Vorjahr.</li><li>In der Trainingslast zusätzlich Bergab-Höhenmeter, Höhenmeter je Kilometer und Zeit über 1.500, 2.000 und 2.500 m.</li></ul></li>
       <li><h3>Rennverlauf mit Wetter</h3><p class="intro">Ein Wettkampf im Rückblick, und was die Datei sonst noch weiß.</p><ul><li>Rennverlauf: jeder Stopp mit Zeitpunkt, Dauer und Höhe, erste gegen zweite Hälfte bergauf und bergab, und wie lange du im Dunkeln unterwegs warst.</li><li>Wetter laut Uhr: Temperatur, gefühlte Temperatur, Luftfeuchte und Wind, wenn deine Uhr oder Apple Health sie mitschreibt. Direkt aus der Datei, ohne Internet.</li><li>Pässe und Hütten in der Offline-Liste, also „Kemptner Hütte“ statt einer Höhenangabe.</li><li>Aufstieg und Abfahrt von Hand korrigieren, wenn die Erkennung einmal danebenliegt.</li></ul></li>
     </ol>
@@ -710,6 +745,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
       <details class="ios-bald"><summary>Wann erscheint Spurlog?</summary><p>Voraussichtlich Anfang Dezember 2026 im App Store. Die Android-Version erscheint bei Google Play, sobald der zweiwöchige Pflicht-Test von Google abgeschlossen ist; der Termin steht noch nicht fest. Wenn du magst, <a href="mailto:dominik.allgeier.apps@gmail.com?subject=Spurlog%3A%20Bescheid%20zum%20Start&amp;body=Bitte%20gib%20mir%20Bescheid%2C%20wenn%20Spurlog%20erscheint.%0A%0AIch%20nutze%3A%20iPhone%20/%20Android">sage ich dir per Mail Bescheid</a>.</p></details>
       <details><summary>Was brauche ich, um Spurlog zu nutzen?</summary><p>Ein iPhone mit iOS 18 oder neuer und Aktivitäten als Datei oder in Apple Health, oder ein Android-Gerät ab Android 8 und Aktivitäten als Datei oder in Health Connect (ab Android 9). Die App gibt es auf Deutsch und Englisch, mit Kilometern oder Meilen je nach Einstellung deines Geräts.</p></details>
       <details><summary>Gibt es Spurlog für Android?</summary><p><span class="an-bald">Ja. Google verlangt von neuen Entwicklern vor der Veröffentlichung einen Test mit mindestens zwölf Testern über zwei Wochen. Sobald er abgeschlossen ist, erscheint Spurlog bei Google Play; der Termin steht noch nicht fest. Die Android-Version bietet dieselben Auswertungen wie die iPhone-Version und liest Workouts aus Health Connect statt aus Apple Health. Der Startpreis gilt dort vier Wochen ab dem Android-Start. Wer beim Test mitmacht, bekommt die Vollversion geschenkt; wie du mitmachst, steht <a href="#android-test">im Abschnitt Ausblick</a>.</span><span class="an-da">Ja, bei Google Play, für Geräte ab Android 8. Sie bietet dieselben Auswertungen wie die iPhone-Version und liest Workouts aus Health Connect statt aus Apple Health.</span> Der Kauf der Vollversion gilt jeweils für den Store, in dem du kaufst.</p></details>
+      <details class="ios-da"><summary>Kann ich die Vollversion vorher testen?</summary><p>Ja. Ohne Kauf zeigen dir die Auswertungen eine Vorschau aus deinen eigenen Daten. <span class="an17-bald">Auf dem iPhone kannst du die Vollversion außerdem 14 Tage kostenlos testen. Auf Android kommt der Test mit Version 1.7.</span><span class="an17-da">Außerdem kannst du die Vollversion 14 Tage kostenlos testen, auf dem iPhone und auf Android.</span> Der Test endet von selbst, er verlängert sich nicht und wird nicht zum Kauf.</p></details>
       <details><summary>Muss ich meine bisherigen Sport-Apps dafür aufgeben?</summary><p>Nein. Spurlog verbindet sich mit keinem Dienst und ändert dort nichts. Du importierst Dateien oder Health-Workouts und kannst alles andere weiter benutzen.</p></details>
       <details><summary>Was passiert mit meinen Daten, wenn ich das iPhone wechsle?</summary><p>Nutzt du ein iPhone-Backup, können die Daten der App darin enthalten sein. Zusätzlich kannst du in Spurlog ein automatisches Backup in einen Ordner einrichten, zum Beispiel in iCloud Drive, oder das Archiv von Hand als ZIP exportieren. Den Kauf stellst du mit deiner Apple-ID wieder her.</p></details>
       <details><summary>Liest Spurlog meine Health-Daten im Hintergrund?</summary><p>Nein. Spurlog liest Workouts aus Apple Health nur, wenn du den Import selbst startest, und schreibt nichts hinein. Welche Datenarten die App lesen darf, legst du fest. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></details>
@@ -727,7 +763,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
     <p class="way">Ziel</p>
     <h2 id="h-ziel"><!-- STARTTERMIN --><span class="ios-bald">Spurlog erscheint voraussichtlich Anfang Dezember 2026 im <em>App Store.</em></span><span class="ios-da an-bald">Spurlog gibt es jetzt im <em>App Store.</em></span><span class="ios-da an-da">Spurlog gibt es für <em>iPhone und Android.</em></span></h2>
     <!-- PREIS -->
-    <p>Kostenlos laden, eigene Daten importieren und in Ruhe ansehen. Die Vollversion<span class="p-vor p-start"> (zum Start 9,99 €, danach 14,99 €)</span><span class="p-voll"> (einmalig 14,99 €)</span> kaufst du erst, wenn du die Vorschau aus deinen eigenen Aktivitäten gesehen hast.</p>
+    <p>Kostenlos laden, eigene Daten importieren und in Ruhe ansehen. Die Vollversion<span class="p-vor p-start"> (zum Start 9,99 €, danach 14,99 €)</span><span class="p-voll"> (einmalig 14,99 €)</span> kaufst du erst, wenn du die Vorschau aus deinen eigenen Aktivitäten gesehen<span class="ios-da an17-bald"> oder sie auf dem iPhone 14 Tage getestet</span><span class="an17-da"> oder sie 14 Tage getestet</span> hast.</p>
     <div class="cta-row">
         <a class="notify ios-bald" href="mailto:dominik.allgeier.apps@gmail.com?subject=Spurlog%3A%20Bescheid%20zum%20Start&amp;body=Bitte%20gib%20mir%20Bescheid%2C%20wenn%20Spurlog%20erscheint.%0A%0AIch%20nutze%3A%20iPhone%20/%20Android">Sag mir Bescheid</a>
         <a class="more ios-bald" href="#umziehen">So holst du deinen Strava-Export</a>
@@ -740,29 +776,35 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
 </section>
 
 <!-- Einblendungen der Bildschirmfotos -->
-<div class="zoom" id="bild-aktivitaeten" popover>
-  <figure><figcaption><span>Aktivitätenliste mit Übersicht für Woche, Monat und Jahr</span><button type="button" class="close" popovertarget="bild-aktivitaeten" popovertargetaction="hide">Schließen</button></figcaption><img src="img/aktivitaeten.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+<div class="zoom" id="bild-uebersicht" popover>
+  <figure><figcaption><span>Aktivitätenliste mit Übersicht der Woche und Vergleich zur Vorwoche</span><button type="button" class="close" popovertarget="bild-uebersicht" popovertargetaction="hide">Schließen</button></figcaption><img src="img/uebersicht.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
-<div class="zoom" id="bild-detail" popover>
-  <figure><figcaption><span>Detail eines Trailruns mit Karte, Kennzahlen und Höhenprofil</span><button type="button" class="close" popovertarget="bild-detail" popovertargetaction="hide">Schließen</button></figcaption><img src="img/detail.webp" alt="" width="600" height="1304" loading="lazy"></figure>
+<div class="zoom" id="bild-kalender" popover>
+  <figure><figcaption><span>Kalender im Dezember mit einer eingetragenen Pause</span><button type="button" class="close" popovertarget="bild-kalender" popovertargetaction="hide">Schließen</button></figcaption><img src="img/kalender.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+</div>
+<div class="zoom" id="bild-skitour-detail" popover>
+  <figure><figcaption><span>Detail einer Skitour im Tourenbuch-Stil mit Karte und Kennzahlen</span><button type="button" class="close" popovertarget="bild-skitour-detail" popovertargetaction="hide">Schließen</button></figcaption><img src="img/skitour-detail.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+</div>
+<div class="zoom" id="bild-dunkelmodus" popover>
+  <figure><figcaption><span>Dieselbe Skitour im Dunkelmodus</span><button type="button" class="close" popovertarget="bild-dunkelmodus" popovertargetaction="hide">Schließen</button></figcaption><img src="img/dunkelmodus.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="bild-trainingslast" popover>
-  <figure><figcaption><span>Trainingslast mit Fitness, Ermüdung und Form</span><button type="button" class="close" popovertarget="bild-trainingslast" popovertargetaction="hide">Schließen</button></figcaption><img src="img/trainingslast.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Trainingslast mit Fitness, Ermüdung und Form, Pausen sind markiert</span><button type="button" class="close" popovertarget="bild-trainingslast" popovertargetaction="hide">Schließen</button></figcaption><img src="img/trainingslast-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
-<div class="zoom" id="bild-zonen" popover>
-  <figure><figcaption><span>Wochenvolumen nach Pulszonen</span><button type="button" class="close" popovertarget="bild-zonen" popovertargetaction="hide">Schließen</button></figcaption><img src="img/zonen.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+<div class="zoom" id="bild-jahr" popover>
+  <figure><figcaption><span>Jahresrückblick mit Pausen und Trainingszeit je Monat</span><button type="button" class="close" popovertarget="bild-jahr" popovertargetaction="hide">Schließen</button></figcaption><img src="img/jahr-pausen.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="bild-aufstieg" popover>
-  <figure><figcaption><span>Aufstieg, Abfahrt und Pausen einer Skitour</span><button type="button" class="close" popovertarget="bild-aufstieg" popovertargetaction="hide">Schließen</button></figcaption><img src="img/aufstieg.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Aufstieg und Abfahrt einer Skitour mit Aufstiegsrate</span><button type="button" class="close" popovertarget="bild-aufstieg" popovertargetaction="hide">Schließen</button></figcaption><img src="img/aufstieg-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="bild-saison" popover>
-  <figure><figcaption><span>Saisonbilanz mit Saisonziel</span><button type="button" class="close" popovertarget="bild-saison" popovertargetaction="hide">Schließen</button></figcaption><img src="img/saison.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Saisonbilanz mit übertroffenem Saisonziel</span><button type="button" class="close" popovertarget="bild-saison" popovertargetaction="hide">Schließen</button></figcaption><img src="img/saison-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="bild-bestzeiten" popover>
-  <figure><figcaption><span>Bestzeiten mit Leistungskurve und schnellsten 500 Höhenmetern</span><button type="button" class="close" popovertarget="bild-bestzeiten" popovertargetaction="hide">Schließen</button></figcaption><img src="img/bestzeiten.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Bestzeiten mit Leistungskurve und den schnellsten 500 Höhenmetern</span><button type="button" class="close" popovertarget="bild-bestzeiten" popovertargetaction="hide">Schließen</button></figcaption><img src="img/bestzeiten-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
-<div class="zoom" id="bild-skitour" popover>
-  <figure><figcaption><span>Detail einer Skitour, die Route ist nach Höhe eingefärbt</span><button type="button" class="close" popovertarget="bild-skitour" popovertargetaction="hide">Schließen</button></figcaption><img src="img/skitour.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+<div class="zoom" id="bild-deine-wege" popover>
+  <figure><figcaption><span>Deine Wege: alle Strecken auf einer Karte, nach Sportart eingefärbt</span><button type="button" class="close" popovertarget="bild-deine-wege" popovertargetaction="hide">Schließen</button></figcaption><img src="img/deine-wege.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 </main>
 

@@ -3,7 +3,7 @@
      PRICE SWITCH: data-preis="vor" (before launch), "start" (launch price running, end date visible) or "voll" (regular price).
      Amounts and end date are at the places marked PREIS. The expected launch date is at STARTTERMIN.
      The same switches exist in ../index.html. -->
-<html lang="en" data-ios="da" data-android="da" data-preis="vor">
+<html lang="en" data-ios="da" data-android="da" data-preis="vor" data-an17="bald">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -376,6 +376,11 @@ html[data-android="bald"] .an-da,html[data-android="da"] .an-bald{display:none!i
    läuft (Enddatum sichtbar), voll = regulärer Preis. Beträge und Datum: Suche PREIS. */
 .p-vor,.p-start,.p-voll{display:none}
 html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis="voll"] .p-voll{display:inline}
+/* Android-1.7-Schalter: data-an17="bald|da" im <html>-Tag. bald = Android 1.7 ist noch nicht bei Google Play
+   (Hinweise .an17-bald sichtbar), da = Android 1.7 ist erschienen (Texte .an17-da sichtbar, z. B. 14-Tage-Test auf Android). */
+html[data-an17="bald"] .an17-da,html[data-an17="da"] .an17-bald{display:none!important}
+.trial-note{margin-top:.9rem;font-size:.9375rem;color:var(--ink-2)}
+.an17-note{display:block;margin-top:.6rem;font-size:.9375rem;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -440,6 +445,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
         <a class="store alt an-da" href="https://play.google.com/store/apps/details?id=com.dominikallgeier.spurlog&amp;hl=en">Get it on Google Play</a>
         <a class="more ios-da" href="#funktionen">What Spurlog does</a>
       </div>
+      <p class="trial-note ios-da"><span class="an17-bald">Free to download. On iPhone you can try the full version free for 14 days, and the trial ends on its own.</span><span class="an17-da">Free to download. Try the full version free for 14 days, and the trial ends on its own.</span></p>
       <p class="an-note ios-da an-bald"><b>Android testers wanted</b>Android follows after Google’s mandatory two-week test. Test it now and keep the full version for free. <a href="#android-test">How to join</a></p>
     </div>
   </div>
@@ -492,7 +498,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
           <q>Not another subscription.</q>
           <h3>Buy once. Done.</h3>
           <!-- PREIS -->
-          <p>The full version is a one-time purchase<span class="p-vor p-start">: €9.99 at launch, €14.99 afterwards</span><span class="p-voll"> for €14.99</span>. No subscription, no automatic renewal.<span class="ios-da"> On iPhone you can try the full version free for 14 days first; the trial ends on its own.</span> With Family Sharing, your family gets it too.</p>
+          <p>The full version is a one-time purchase<span class="p-vor p-start">: €9.99 at launch, €14.99 afterwards</span><span class="p-voll"> for €14.99</span>. No subscription, no automatic renewal.<span class="ios-da an17-bald"> On iPhone you can try the full version free for 14 days first; the trial ends on its own.</span><span class="an17-da"> You can try the full version free for 14 days first, on iPhone and on Android; the trial ends on its own.</span> With Family Sharing (iPhone), your family gets it too.</p>
         </li>
       </ol>
     </div>
@@ -534,21 +540,41 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
   <div class="wrap">
     <p class="way">Features</p>
     <h2 id="h-funktionen">An archive that actually does something with your data.</h2>
-    <p class="sec-lede">The screenshots show the app with sample data. Tap one to open it at full size.</p>
+    <p class="sec-lede">The screenshots show the iPhone app, version 1.7, with sample data. Tap one to open it at full size.<span class="an17-note an17-bald">On Android, the new look with dark mode, the calendar, breaks, races and conditions arrive with version 1.7, which Google is reviewing right now.</span></p>
 
     <article class="feat" id="f1">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="shot-activities"><img src="../img/en/activities.webp" alt="Activity list with an overview for the week, month and year" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="shot-detail-ski-tour"><img src="../img/en/detail-ski-tour.webp" alt="Detail of a ski tour with map, key figures and route colored by altitude" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-overview"><img src="../img/en/overview.webp" alt="Activity list with this week’s overview compared with last week" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-calendar"><img src="../img/en/calendar.webp" alt="Calendar for December with a logged break" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag">Free</span>
-        <h3>Every activity, down to the last kilometer.</h3>
-        <p>The list is sorted by month, with search, filters and an overview for the week, month and year. The detail view shows everything your recording has to offer.</p>
+        <h3>Every activity, as a list or a calendar.</h3>
+        <p>The list is sorted by month, with search, filters and an overview for the week, month and year. One tap shows the same period as a calendar.</p>
+        <ul class="ticks">
+          <li>Tap the overview to compare distance, time or climbing with last year, also for a single sport</li>
+          <li>Calendar with month and year one tap away, and “Today” takes you back</li>
+          <li>Log breaks when you were sick or injured, so a dip in the curve explains itself later</li>
+          <li>Mark races: they get a symbol in the list and the total time shows first</li>
+          <li>Everything goes into backup and CSV, breaks and races included</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat" id="f-detail">
+      <div class="shots">
+        <button type="button" class="phone" popovertarget="shot-ski-tour-detail"><img src="../img/en/ski-tour-detail.webp" alt="Detail of a ski tour in the logbook look, with map and key figures" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-dark-mode"><img src="../img/en/dark-mode.webp" alt="The same ski tour in dark mode" width="660" height="1434" loading="lazy"></button>
+      </div>
+      <div>
+        <span class="tag">Free</span>
+        <h3>Every tour like an entry in a logbook.</h3>
+        <p>The detail view shows everything your recording has to offer. A tour’s key figures sit together below the map, in light or in the warm dark mode.</p>
         <ul class="ticks">
           <li>Map, elevation, pace and heart rate profiles, laps and kilometer splits</li>
           <li>Put your finger on the chart and the dot on the map follows along</li>
           <li>Select a section and analyze just that part</li>
+          <li>Record the conditions, one tap per item: snow, track, weather, temperature and visibility</li>
           <li>Add notes, rename, fix the sport type</li>
           <li>Share as an image, with start and finish kept hidden</li>
         </ul>
@@ -557,36 +583,39 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
 
     <article class="feat" id="f2">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="shot-training-load"><img src="../img/en/training-load.webp" alt="Training load with fitness, fatigue and form" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="shot-zones"><img src="../img/en/zones.webp" alt="Weekly volume by heart rate zone" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-training-load"><img src="../img/en/training-load-17.webp" alt="Training load with fitness, fatigue and form, with breaks marked" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-year"><img src="../img/en/year-breaks.webp" alt="Year in review with breaks and training time per month" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag full">Full version</span>
         <h3>Training load you don’t need a glossary for.</h3>
         <p>Spurlog calculates three values from your history: fitness, fatigue and form. Form is spelled out in plain words, for example “Balanced”.</p>
         <ul class="ticks">
-          <li>Trends from six weeks to your entire history</li>
+          <li>Trends from six weeks to your entire history, with breaks marked in the chart</li>
           <li>Weekly summary compared with last week and your four-week average</li>
           <li>Volume by week or month, also as elevation gain or time in heart rate zones</li>
           <li>Zones from your max and resting heart rate or the limits from your lab test, plus power zones from your FTP for cycling</li>
-          <li>Year comparison: how you stand against the same day last year</li>
+          <li>Year comparison up to today or for the whole season</li>
+          <li>“Form” and “Weekly volume” widgets for the Home Screen, on iPhone also for the Lock Screen</li>
         </ul>
       </div>
     </article>
 
     <article class="feat" id="f3">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="shot-ascent-descent"><img src="../img/en/ascent-descent.webp" alt="Ascents, descents and breaks of a ski tour" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="shot-season"><img src="../img/en/season.webp" alt="Season summary with a season goal" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-ascent-descent"><img src="../img/en/ascent-descent-17.webp" alt="Ascent and descent of a ski tour with climb rate" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-season"><img src="../img/en/season-17.webp" alt="Season summary with the season goal exceeded" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag full">Full version</span>
         <h3>For people who count vertical meters.</h3>
         <p>Spurlog comes from the Allgäu in the German Alps. Ski tours, mountain runs and hikes aren’t treated like flat runs.</p>
         <ul class="ticks">
-          <li>Season summary across New Year: tours, elevation gain, days in the mountains, highest point</li>
+          <li>Season summary across New Year: tours, meters up and down, days in the mountains, highest point</li>
           <li>Climb rate in meters per hour and time to summit</li>
-          <li>Ascents, descents and breaks broken down for every tour</li>
+          <li>Ascents, descents, breaks and transitions such as switching skins for every tour. If your watch records the sections itself, Spurlog uses them</li>
+          <li>Climb rate per tour across the winter, with your heart rate on the climb, and your climb rate by snow type</li>
+          <li>Summit stats: how often you reached each summit, first, last and fastest</li>
           <li>Compare the same tour over the years and overlay two ascents</li>
           <li>Set a season goal and track your progress</li>
         </ul>
@@ -596,20 +625,21 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
 
     <article class="feat" id="f4">
       <div class="shots">
-        <button type="button" class="phone" popovertarget="shot-personal-bests"><img src="../img/en/personal-bests.webp" alt="Personal bests with performance curve and fastest 500 meters of climbing" width="660" height="1434" loading="lazy"></button>
-        <button type="button" class="phone" popovertarget="shot-year-in-review"><img src="../img/en/year-in-review.webp" alt="Year in review with activities, training time, distance and elevation gain for the year" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-personal-bests"><img src="../img/en/personal-bests-17.webp" alt="Personal bests with performance curve and fastest 500 meters of climbing" width="660" height="1434" loading="lazy"></button>
+        <button type="button" class="phone" popovertarget="shot-your-routes"><img src="../img/en/your-routes.webp" alt="Your routes: every route on one map, colored by sport" width="660" height="1434" loading="lazy"></button>
       </div>
       <div>
         <span class="tag full">Full version</span>
-        <h3>Personal bests, race predictions and your year in numbers.</h3>
+        <h3>Personal bests, your routes and your year in numbers.</h3>
         <p>Spurlog finds your fastest efforts in every activity, even in the middle of a long run.</p>
         <ul class="ticks">
-          <li>Bests from 1 km to marathon, on the bike, and for 500 and 1,000 meters of climbing</li>
-          <li>Performance curve across all durations</li>
-          <li>Race prediction from 5K to marathon, with the formula shown</li>
-          <li>Route colored by pace, heart rate, grade or altitude</li>
-          <li>Intervals and climbs detected automatically, plus grade-adjusted pace</li>
-          <li>Year in review by calendar year or winter season</li>
+          <li>Bests per distance that fold open, from 1 km to marathon, on the bike, and for 500 and 1,000 meters of climbing</li>
+          <li>Times set downhill only count if you want them to</li>
+          <li>Performance curve and race prediction from 5K to marathon, with the formula shown</li>
+          <li>Your routes: every route on one map, filtered by sport and year</li>
+          <li>Route colored by pace, heart rate, grade or altitude, with intervals and climbs detected</li>
+          <li>All your races collected in one place</li>
+          <li>Year in review by calendar year or winter season, to share as an image</li>
         </ul>
       </div>
     </article>
@@ -635,6 +665,9 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
           <li>Export as FIT, GPX, CSV and full archive</li>
           <li>Automatic backup to a folder of your choice</li>
           <li>Share as an image</li>
+          <li>Calendar, breaks and races</li>
+          <li>Conditions for every tour</li>
+          <li>Light, dark or same as system</li>
         </ul>
       </div>
       <div class="plan full">
@@ -651,6 +684,9 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
           <li>Climb rate, ascents, descents and breaks for every tour</li>
           <li>Tour comparison and two ascents overlaid</li>
           <li>Colored route, intervals, climbs, grade-adjusted pace</li>
+          <li>Your routes: every route on one map</li>
+          <li>Transitions, summit stats, climb rate by snow</li>
+          <li>Widgets for form and weekly volume</li>
         </ul>
       </div>
     </div>
@@ -677,10 +713,8 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
   <div class="wrap">
     <p class="way">What’s next</p>
     <h2 id="h-ausblick">What’s coming <em>next.</em></h2>
-    <p class="sec-lede">This is what I’m working on next, in this order. I’m deliberately not giving dates, so nothing is promised before it’s ready.</p>
+    <p class="sec-lede">This is what I’m working on next, in this order. I’m deliberately not giving dates, so nothing is promised before it’s ready. Ski touring in winter and your own entries, which were listed here before, are now in the app.</p>
     <ol class="next">
-      <li><h3>Ski touring in winter</h3><p class="intro">The “Climbs and descents” card gets more precise.</p><ul><li>Transitions such as switching skins are detected: how many, how long on average, the longest one and their share of the tour.</li><li>If your watch records climbs and descents itself, for example Garmin with the “Backcountry Ski” profile, Spurlog uses those sections.</li><li>Season trend: your climbing rate per tour across the winter, with your heart rate on the climb next to it, plus the season’s descent.</li><li>Summit stats: how often you’ve been up which summit, when first and last, and your fastest ascent.</li></ul></li>
-      <li><h3>Your own entries</h3><p class="intro">For everything a watch can’t measure.</p><ul><li>Tap in the conditions of a tour: snow from powder to corn, track, weather, how warm it felt and visibility.</li><li>In your season summary: your climbing rate per snow type, once there are enough tours.</li><li>Mark activities as races. Spurlog then shows the total time including every stop and collects your races in a list with distance, elevation gain and time.</li><li>Your entries are included in backups and exports.</li></ul></li>
       <li><h3>Mountain running</h3><p class="intro">Analyses that account for gradient and elevation.</p><ul><li>Climbs as a table: vertical meters per hour, difficulty by the FIETS formula, walking share (when cadence is recorded) and heart rate in the first and second half.</li><li>Vertical bests: the most elevation gained in 5, 10, 20, 30 and 60 minutes, as a curve next to your pace bests.</li><li>Pace by gradient: how fast you are on which gradient, also compared with last year.</li><li>Training load also shows elevation loss, meters climbed per kilometer and time above 1,500, 2,000 and 2,500 m.</li></ul></li>
       <li><h3>Race replay with weather</h3><p class="intro">A race in hindsight, and what else your file knows.</p><ul><li>Race replay: every stop with time, duration and altitude, first versus second half uphill and downhill, and how long you were out in the dark.</li><li>Weather from your watch: temperature, feels-like temperature, humidity and wind, if your watch or Apple Health records them. Straight from the file, no internet needed.</li><li>Passes and huts in the offline list, so you see the hut’s name instead of just an altitude.</li><li>Correct climbs and descents by hand when the detection gets it wrong.</li></ul></li>
     </ol>
@@ -710,6 +744,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
       <details class="ios-bald"><summary>When will Spurlog be released?</summary><p>On the App Store, expected in early December 2026. The Android version comes to Google Play once Google’s mandatory two-week test is complete; the date is not fixed yet. If you like, <a href="mailto:dominik.allgeier.apps@gmail.com?subject=Spurlog%3A%20let%20me%20know%20at%20launch&amp;body=Please%20let%20me%20know%20when%20Spurlog%20is%20released.%0A%0AI%20use%3A%20iPhone%20/%20Android">I’ll let you know by email</a>.</p></details>
       <details><summary>What do I need to use Spurlog?</summary><p>An iPhone with iOS 18 or later and activities as files or in Apple Health, or an Android device running Android 8 or later and activities as files or in Health Connect (Android 9 or later). The app is available in English and German and uses kilometers or miles depending on your device settings.</p></details>
       <details><summary>Is Spurlog available for Android?</summary><p><span class="an-bald">Yes. Before release, Google requires new developers to run a test with at least twelve testers for two weeks. Once that is complete, Spurlog comes to Google Play; the date is not fixed yet. The Android version offers the same analyses as the iPhone version and reads workouts from Health Connect instead of Apple Health. The launch price applies there for four weeks from the Android launch. Testers get the full version for free; you’ll find how to join <a href="#android-test">under What’s next</a>.</span><span class="an-da">Yes, on Google Play, for devices running Android 8 or later. It offers the same analyses as the iPhone version and reads workouts from Health Connect instead of Apple Health.</span> The full version purchase applies to the store you buy it in.</p></details>
+      <details class="ios-da"><summary>Can I try the full version first?</summary><p>Yes. Without a purchase, the analyses show you a preview built from your own data. <span class="an17-bald">On iPhone you can also try the full version free for 14 days. On Android, the trial arrives with version 1.7.</span><span class="an17-da">You can also try the full version free for 14 days, on iPhone and on Android.</span> The trial ends on its own; it doesn’t renew and doesn’t turn into a purchase.</p></details>
       <details><summary>Do I have to give up my other sports apps?</summary><p>No. Spurlog doesn’t connect to any service and doesn’t change anything there. You import files or Health workouts and keep using everything else as before.</p></details>
       <details><summary>What happens to my data when I get a new iPhone?</summary><p>If you use an iPhone backup, the app’s data can be included in it. You can also set up an automatic backup to a folder in Spurlog, for example in iCloud Drive, or export your archive manually as a ZIP. You restore your purchase with your Apple ID.</p></details>
       <details><summary>Does Spurlog read my Health data in the background?</summary><p>No. Spurlog only reads workouts from Apple Health when you start the import yourself, and it never writes anything to Health. You decide which types of data the app may read. Details are in the <a href="privacy.html">privacy policy</a>.</p></details>
@@ -727,7 +762,7 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
     <p class="way">Finish</p>
     <h2 id="h-ziel"><!-- STARTTERMIN --><span class="ios-bald">Spurlog is expected on the App Store in <em>early December 2026.</em></span><span class="ios-da an-bald">Spurlog is now on the <em>App Store.</em></span><span class="ios-da an-da">Spurlog is available for <em>iPhone and Android.</em></span></h2>
     <!-- PREIS -->
-    <p>Download it for free, import your own data and take your time. You only buy the full version<span class="p-vor p-start"> (€9.99 at launch, €14.99 afterwards)</span><span class="p-voll"> (€14.99, once)</span> after you’ve seen the preview built from your own activities.</p>
+    <p>Download it for free, import your own data and take your time. You only buy the full version<span class="p-vor p-start"> (€9.99 at launch, €14.99 afterwards)</span><span class="p-voll"> (€14.99, once)</span> after you’ve seen the preview built from your own activities<span class="ios-da an17-bald"> or tried it for 14 days on iPhone</span><span class="an17-da"> or tried it for 14 days</span>.</p>
     <div class="cta-row">
         <a class="notify ios-bald" href="mailto:dominik.allgeier.apps@gmail.com?subject=Spurlog%3A%20let%20me%20know%20at%20launch&amp;body=Please%20let%20me%20know%20when%20Spurlog%20is%20released.%0A%0AI%20use%3A%20iPhone%20/%20Android">Let me know</a>
         <a class="more ios-bald" href="#umziehen">How to get your Strava export</a>
@@ -740,29 +775,35 @@ html[data-preis="vor"] .p-vor,html[data-preis="start"] .p-start,html[data-preis=
 </section>
 
 <!-- Einblendungen der Bildschirmfotos -->
-<div class="zoom" id="shot-activities" popover>
-  <figure><figcaption><span>Activity list with an overview for the week, month and year</span><button type="button" class="close" popovertarget="shot-activities" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/activities.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+<div class="zoom" id="shot-overview" popover>
+  <figure><figcaption><span>Activity list with this week’s overview compared with last week</span><button type="button" class="close" popovertarget="shot-overview" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/overview.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
-<div class="zoom" id="shot-detail-ski-tour" popover>
-  <figure><figcaption><span>Detail of a ski tour with map, key figures and route colored by altitude</span><button type="button" class="close" popovertarget="shot-detail-ski-tour" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/detail-ski-tour.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+<div class="zoom" id="shot-calendar" popover>
+  <figure><figcaption><span>Calendar for December with a logged break</span><button type="button" class="close" popovertarget="shot-calendar" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/calendar.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+</div>
+<div class="zoom" id="shot-ski-tour-detail" popover>
+  <figure><figcaption><span>Detail of a ski tour in the logbook look, with map and key figures</span><button type="button" class="close" popovertarget="shot-ski-tour-detail" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/ski-tour-detail.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+</div>
+<div class="zoom" id="shot-dark-mode" popover>
+  <figure><figcaption><span>The same ski tour in dark mode</span><button type="button" class="close" popovertarget="shot-dark-mode" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/dark-mode.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="shot-training-load" popover>
-  <figure><figcaption><span>Training load with fitness, fatigue and form</span><button type="button" class="close" popovertarget="shot-training-load" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/training-load.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Training load with fitness, fatigue and form, with breaks marked</span><button type="button" class="close" popovertarget="shot-training-load" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/training-load-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
-<div class="zoom" id="shot-zones" popover>
-  <figure><figcaption><span>Weekly volume by heart rate zone</span><button type="button" class="close" popovertarget="shot-zones" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/zones.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+<div class="zoom" id="shot-year" popover>
+  <figure><figcaption><span>Year in review with breaks and training time per month</span><button type="button" class="close" popovertarget="shot-year" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/year-breaks.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="shot-ascent-descent" popover>
-  <figure><figcaption><span>Ascents, descents and breaks of a ski tour</span><button type="button" class="close" popovertarget="shot-ascent-descent" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/ascent-descent.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Ascent and descent of a ski tour with climb rate</span><button type="button" class="close" popovertarget="shot-ascent-descent" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/ascent-descent-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="shot-season" popover>
-  <figure><figcaption><span>Season summary with a season goal</span><button type="button" class="close" popovertarget="shot-season" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/season.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Season summary with the season goal exceeded</span><button type="button" class="close" popovertarget="shot-season" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/season-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 <div class="zoom" id="shot-personal-bests" popover>
-  <figure><figcaption><span>Personal bests with performance curve and fastest 500 meters of climbing</span><button type="button" class="close" popovertarget="shot-personal-bests" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/personal-bests.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+  <figure><figcaption><span>Personal bests with performance curve and fastest 500 meters of climbing</span><button type="button" class="close" popovertarget="shot-personal-bests" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/personal-bests-17.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
-<div class="zoom" id="shot-year-in-review" popover>
-  <figure><figcaption><span>Year in review with activities, training time, distance and elevation gain for the year</span><button type="button" class="close" popovertarget="shot-year-in-review" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/year-in-review.webp" alt="" width="660" height="1434" loading="lazy"></figure>
+<div class="zoom" id="shot-your-routes" popover>
+  <figure><figcaption><span>Your routes: every route on one map, colored by sport</span><button type="button" class="close" popovertarget="shot-your-routes" popovertargetaction="hide">Close</button></figcaption><img src="../img/en/your-routes.webp" alt="" width="660" height="1434" loading="lazy"></figure>
 </div>
 </main>
 
